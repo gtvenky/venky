@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animated Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* Custom animation */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease;
+    }
+    .fade-up.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body class="bg-gray-900 text-white">
+
+  <!-- Navbar -->
+  <nav class="flex justify-between items-center p-5 bg-gray-800 shadow-lg">
+    <h1 class="text-2xl font-bold text-blue-400">Venku.dev</h1>
+    <ul class="hidden md:flex gap-6">
+      <li class="hover:text-blue-400 cursor-pointer">Home</li>
+      <li class="hover:text-blue-400 cursor-pointer">Projects</li>
+      <li class="hover:text-blue-400 cursor-pointer">Contact</li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="h-screen flex flex-col justify-center items-center text-center px-4">
+    <h1 class="text-4xl md:text-6xl font-bold mb-4 animate-bounce">
+      Build Beautiful Websites 🚀
+    </h1>
+    <p class="text-gray-400 mb-6 max-w-xl">
+      I create responsive and modern websites using HTML, Tailwind CSS, and WordPress.
+    </p>
+    <button class="bg-blue-500 hover:bg-blue-600 px-6 py-3 rounded-full transition transform hover:scale-110">
+      View Projects
+    </button>
+  </section>
+
+  <!-- Projects Section -->
+  <section class="p-10 grid md:grid-cols-3 gap-8">
+    
+    <div class="fade-up bg-gray-800 p-6 rounded-xl hover:scale-105 transition">
+      <h2 class="text-xl font-bold mb-2">E-commerce Site</h2>
+      <p class="text-gray-400">WooCommerce website with payment integration.</p>
+    </div>
+
+    <div class="fade-up bg-gray-800 p-6 rounded-xl hover:scale-105 transition">
+      <h2 class="text-xl font-bold mb-2">Portfolio</h2>
+      <p class="text-gray-400">Personal portfolio with animations.</p>
+    </div>
+
+    <div class="fade-up bg-gray-800 p-6 rounded-xl hover:scale-105 transition">
+      <h2 class="text-xl font-bold mb-2">Landing Page</h2>
+      <p class="text-gray-400">Responsive landing page design.</p>
+    </div>
+
+  </section>
+
+  <!-- CTA -->
+  <section class="text-center p-10">
+    <h2 class="text-3xl font-bold mb-4">Let's Work Together</h2>
+    <button class="bg-green-500 px-6 py-3 rounded-full hover:bg-green-600 transition">
+      Contact Me
+    </button>
+  </section>
+
+  <!-- Script for scroll animation -->
+  <script>
+    const elements = document.querySelectorAll('.fade-up');
+
+    window.addEventListener('scroll', () => {
+      elements.forEach(el => {
+        const position = el.getBoundingClientRect().top;
+        const screenHeight = window.innerHeight;
+
+        if(position < screenHeight - 100){
+          el.classList.add('show');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
